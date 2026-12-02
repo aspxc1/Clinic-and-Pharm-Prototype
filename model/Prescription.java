@@ -1,0 +1,75 @@
+package model;
+
+import java.time.LocalTime;
+
+public class Prescription {
+
+    private String prescriptionId;
+    private String diagnosis;
+    private String[] medIdList;
+    private String status;
+
+    public Prescription() {
+    }
+
+    public Prescription(String prescriptionId, String diagnosis, String[] medIdList, String status) {
+        this.prescriptionId = prescriptionId;
+        this.diagnosis = diagnosis;
+        this.medIdList = medIdList;
+        this.status = status;
+    }
+
+    public boolean createPrescription() {
+        return false;
+    }
+
+    public void addMedicine(Medicine medicine) {
+    }
+
+    public void setDiagnosis(String diagnosis) {
+        this.diagnosis = diagnosis;
+    }
+
+    public boolean accept() {
+        return false;
+    }
+
+    public boolean reject() {
+        return false;
+    }
+
+    public String getDetails() {
+        return null;
+    }
+
+    public void setReminder(LocalTime time) {
+    }
+
+    public String getPrescriptionId() {
+        return prescriptionId;
+    }
+
+    public void setPrescriptionId(String prescriptionId) {
+        this.prescriptionId = prescriptionId;
+    }
+
+    public String getDiagnosis() {
+        return diagnosis;
+    }
+
+    public String[] getMedIdList() {
+        return medIdList;
+    }
+
+    public void setMedIdList(String[] medIdList) {
+        this.medIdList = medIdList;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+}
