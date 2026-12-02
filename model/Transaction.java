@@ -24,14 +24,6 @@ public class Transaction {
         this.date = date;
     }
 
-    public boolean createTransaction() {
-        return false;
-    }
-
-    public LocalDate viewDate() {
-        return null;
-    }
-
     public Patient viewPatient() {
         return null;
     }

@@ -15,10 +15,6 @@ public class Doctor extends User {
         this.timeTable = timeTable;
     }
 
-    public String viewTimeTable() {
-        return null;
-    }
-
     public String getDoctorInfo() {
         return null;
     }

@@ -45,6 +45,7 @@ public class Database {
                 phone_number TEXT,
                 medical_records TEXT,
                 date_of_birth TEXT,
+                age INTEGER,
                 prescription_id TEXT,
                 FOREIGN KEY (prescription_id) REFERENCES prescriptions(prescription_id)
             );
@@ -157,9 +158,9 @@ public class Database {
             "INSERT OR IGNORE INTO prescriptions (prescription_id, diagnosis, med_id_list, status) VALUES ('PRE-001', 'Acute bronchitis', 'MED-001,MED-005', 'PENDING');",
 
             // Patients
-            "INSERT OR IGNORE INTO patients (user_id, name, email, password, phone_number, medical_records, date_of_birth, prescription_id) VALUES ('PAT-001', 'ali', 'ali@example.com', 'pass123', '555-0401', 'No known allergies. Mild seasonal asthma.', '1998-04-12', 'PRE-001');",
-            "INSERT OR IGNORE INTO patients (user_id, name, email, password, phone_number, medical_records, date_of_birth, prescription_id) VALUES ('PAT-002', 'nour', 'nour@example.com', 'pass123', '555-0402', 'Penicillin allergy.', '2001-09-23', NULL);",
-            "INSERT OR IGNORE INTO patients (user_id, name, email, password, phone_number, medical_records, date_of_birth, prescription_id) VALUES ('PAT-003', 'karim', 'karim@example.com', 'pass123', '555-0403', 'Hypertension (controlled).', '1985-11-05', NULL);",
+            "INSERT OR IGNORE INTO patients (user_id, name, email, password, phone_number, medical_records, date_of_birth, age, prescription_id) VALUES ('PAT-001', 'ali', 'ali@example.com', 'pass123', '555-0401', 'No known allergies. Mild seasonal asthma.', '1998-04-12', 28, 'PRE-001');",
+            "INSERT OR IGNORE INTO patients (user_id, name, email, password, phone_number, medical_records, date_of_birth, age, prescription_id) VALUES ('PAT-002', 'nour', 'nour@example.com', 'pass123', '555-0402', 'Penicillin allergy.', '2001-09-23', 25, NULL);",
+            "INSERT OR IGNORE INTO patients (user_id, name, email, password, phone_number, medical_records, date_of_birth, age, prescription_id) VALUES ('PAT-003', 'karim', 'karim@example.com', 'pass123', '555-0403', 'Hypertension (controlled).', '1985-11-05', 41, NULL);",
 
             // Appointments
             "INSERT OR IGNORE INTO appointments (appointment_id, patient_id, doctor_id, date_time, status, fee) VALUES ('APT-001', 'PAT-001', 'DOC-001', '2026-12-02T10:00', 'ACCEPTED', 50.00);",

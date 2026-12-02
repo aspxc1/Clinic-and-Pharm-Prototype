@@ -1,15 +1,12 @@
 package model;
 
+import java.util.Vector;
+
 public class Queue {
 
-    private Patient[] patients;
+    private static Vector<Patient> patients = new Vector<>();
 
     public Queue() {
-        this.patients = new Patient[0];
-    }
-
-    public Queue(Patient[] patients) {
-        this.patients = patients;
     }
 
     public void display() {
@@ -25,11 +22,11 @@ public class Queue {
     public void changeOrder(Patient patient, int position) {
     }
 
-    public Patient[] getPatients() {
+    public static Vector<Patient> getPatients() {
         return patients;
     }
 
-    public void setPatients(Patient[] patients) {
-        this.patients = patients;
+    public static void setPatients(Vector<Patient> patients) {
+        Queue.patients = patients;
     }
 }

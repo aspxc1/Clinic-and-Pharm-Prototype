@@ -29,10 +29,6 @@ public class Medicine {
         return false;
     }
 
-    public LocalDate viewExpirationDate() {
-        return null;
-    }
-
     public boolean addToCart(int quantity) {
         return false;
     }

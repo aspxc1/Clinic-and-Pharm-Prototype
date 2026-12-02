@@ -19,10 +19,6 @@ public class Prescription {
         this.status = status;
     }
 
-    public boolean createPrescription() {
-        return false;
-    }
-
     public void addMedicine(Medicine medicine) {
     }
 

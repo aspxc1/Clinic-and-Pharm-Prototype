@@ -2,30 +2,24 @@ package model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.Period;
 
 public class Patient extends User {
 
     private String medicalRecords;
     private LocalDate dateOfBirth;
     private String prescriptionId;
+    private int age;
 
     public Patient() {
     }
 
     public Patient(String userId, String name, String email, String password, String phoneNumber,
-                   String medicalRecords, LocalDate dateOfBirth, String prescriptionId) {
+                   String medicalRecords, LocalDate dateOfBirth, String prescriptionId, int age) {
         super(userId, name, email, password, phoneNumber);
         this.medicalRecords = medicalRecords;
         this.dateOfBirth = dateOfBirth;
         this.prescriptionId = prescriptionId;
-    }
-
-    public int getAge() {
-        if (dateOfBirth == null) {
-            return 0;
-        }
-        return Period.between(dateOfBirth, LocalDate.now()).getYears();
+        this.age = age;
     }
 
     public boolean signUp() {
@@ -76,5 +70,13 @@ public class Patient extends User {
 
     public void setPrescriptionId(String prescriptionId) {
         this.prescriptionId = prescriptionId;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
     }
 }
