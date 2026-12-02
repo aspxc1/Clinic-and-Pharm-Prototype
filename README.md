@@ -1,5 +1,0 @@
-# SWE-Prototype
-
-
-`Diggers`
-OHHH YEAAAHH THE GOAAT HADIIII IS HEREEEE
