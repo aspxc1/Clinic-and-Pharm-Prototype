@@ -1,5 +1,9 @@
 package model;
 
+import model.dao.ReceptionistDAO;
+
+import java.sql.SQLException;
+
 public class Receptionist extends User {
 
     private int deskNo;
@@ -36,6 +40,20 @@ public class Receptionist extends User {
 
     @Override
     public boolean login(String username, String password) {
+        try {
+            Receptionist found = ReceptionistDAO.findByCredentials(username, password);
+            if (found != null) {
+                this.userId = found.userId;
+                this.name = found.name;
+                this.email = found.email;
+                this.password = found.password;
+                this.phoneNumber = found.phoneNumber;
+                this.deskNo = found.deskNo;
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return false;
     }
 
