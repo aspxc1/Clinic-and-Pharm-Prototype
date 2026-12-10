@@ -1,5 +1,10 @@
 package model;
 
+import model.dao.PatientDAO;
+import model.dao.PharmacistDAO;
+import model.dao.PrescriptionDAO;
+
+import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class Transaction {
@@ -25,15 +30,39 @@ public class Transaction {
     }
 
     public Patient viewPatient() {
-        return null;
+        if (this.patientId == null || this.patientId.isEmpty()) {
+            return null;
+        }
+        try {
+            return PatientDAO.findById(this.patientId);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public Pharmacist viewPharmacist() {
-        return null;
+        if (this.pharmacistId == null || this.pharmacistId.isEmpty()) {
+            return null;
+        }
+        try {
+            return PharmacistDAO.findById(this.pharmacistId);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public Prescription viewPrescription() {
-        return null;
+        if (this.prescriptionId == null || this.prescriptionId.isEmpty()) {
+            return null;
+        }
+        try {
+            return PrescriptionDAO.findById(this.prescriptionId);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public String getTransactionId() {

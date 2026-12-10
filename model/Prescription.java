@@ -37,10 +37,32 @@ public class Prescription {
     }
 
     public boolean accept() {
+        if (this.prescriptionId == null || this.prescriptionId.isEmpty()) {
+            return false;
+        }
+        try {
+            if (PrescriptionDAO.updateStatus(this.prescriptionId, "DISPENSED")) {
+                this.status = "DISPENSED";
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return false;
     }
 
     public boolean reject() {
+        if (this.prescriptionId == null || this.prescriptionId.isEmpty()) {
+            return false;
+        }
+        try {
+            if (PrescriptionDAO.updateStatus(this.prescriptionId, "REJECTED")) {
+                this.status = "REJECTED";
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return false;
     }
 
