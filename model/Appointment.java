@@ -1,6 +1,14 @@
 package model;
 
+import model.dao.AppointmentDAO;
+import model.dao.DoctorDAO;
+
+import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
 
 public class Appointment {
 
@@ -25,11 +33,82 @@ public class Appointment {
     }
 
     public boolean book() {
+        if (this.patientId == null || this.doctorId == null || this.dateTime == null) {
+            return false;
+        }
+        try {
+            Doctor doctor = DoctorDAO.findById(this.doctorId);
+            if (doctor == null) {
+                return false;
+            }
+
+            List<String> slots = parseSlots(doctor.getTimeTable());
+            String requestedSlot = this.dateTime.toString();
+            if (!slots.remove(requestedSlot)) {
+                return false;
+            }
+
+            if (this.appointmentId == null || this.appointmentId.isEmpty()) {
+                this.appointmentId = "APT-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+            }
+            if (this.status == null || this.status.isEmpty()) {
+                this.status = "PENDING";
+            }
+
+            if (AppointmentDAO.insert(this)) {
+                doctor.setTimeTable(String.join(",", slots));
+                DoctorDAO.update(doctor);
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return false;
     }
 
     public boolean cancel() {
+        if (this.appointmentId == null || this.appointmentId.isEmpty()) {
+            return false;
+        }
+        try {
+            Appointment existing = AppointmentDAO.findById(this.appointmentId);
+            if (existing == null || "CANCELLED".equalsIgnoreCase(existing.getStatus())) {
+                return false;
+            }
+
+            if (AppointmentDAO.updateStatus(this.appointmentId, "CANCELLED")) {
+                this.status = "CANCELLED";
+                Doctor doctor = DoctorDAO.findById(existing.getDoctorId());
+                if (doctor != null && existing.getDateTime() != null) {
+                    List<String> slots = parseSlots(doctor.getTimeTable());
+                    String freedSlot = existing.getDateTime().toString();
+                    if (!slots.contains(freedSlot)) {
+                        slots.add(freedSlot);
+                        Collections.sort(slots);
+                        doctor.setTimeTable(String.join(",", slots));
+                        DoctorDAO.update(doctor);
+                    }
+                }
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return false;
+    }
+
+    private static List<String> parseSlots(String timeTable) {
+        List<String> slots = new ArrayList<>();
+        if (timeTable == null || timeTable.isBlank()) {
+            return slots;
+        }
+        for (String s : timeTable.split(",")) {
+            String trimmed = s.trim();
+            if (!trimmed.isEmpty()) {
+                slots.add(trimmed);
+            }
+        }
+        return slots;
     }
 
     public boolean reschedule(LocalDateTime newTime) {

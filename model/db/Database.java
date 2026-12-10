@@ -141,8 +141,8 @@ public class Database {
             "INSERT OR IGNORE INTO receptionists (user_id, name, email, password, phone_number, desk_no) VALUES ('REC-001', 'sara', 'sara@clinic.com', 'pass123', '555-0101', 1);",
 
             // Doctors
-            "INSERT OR IGNORE INTO doctors (user_id, name, email, password, phone_number, specialization, timetable) VALUES ('DOC-001', 'dr.ahmed', 'ahmed@clinic.com', 'pass123', '555-0201', 'General Medicine', 'Mon-Fri 09:00-15:00');",
-            "INSERT OR IGNORE INTO doctors (user_id, name, email, password, phone_number, specialization, timetable) VALUES ('DOC-002', 'dr.mona', 'mona@clinic.com', 'pass123', '555-0202', 'Pediatrics', 'Sun-Thu 10:00-16:00');",
+            "INSERT OR IGNORE INTO doctors (user_id, name, email, password, phone_number, specialization, timetable) VALUES ('DOC-001', 'dr.ahmed', 'ahmed@clinic.com', 'pass123', '555-0201', 'General Medicine', '2026-12-02T09:00,2026-12-02T11:00,2026-12-02T14:00');",
+            "INSERT OR IGNORE INTO doctors (user_id, name, email, password, phone_number, specialization, timetable) VALUES ('DOC-002', 'dr.mona', 'mona@clinic.com', 'pass123', '555-0202', 'Pediatrics', '2026-12-02T10:00,2026-12-02T13:00,2026-12-02T15:00');",
 
             // Pharmacists
             "INSERT OR IGNORE INTO pharmacists (user_id, name, email, password, phone_number, licence_no) VALUES ('PHM-001', 'omar', 'omar@pharmacy.com', 'pass123', '555-0301', 'LIC-90421');",

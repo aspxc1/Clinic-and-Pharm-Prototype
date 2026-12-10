@@ -1,5 +1,8 @@
 package model;
 
+import model.dao.PatientDAO;
+
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -20,6 +23,28 @@ public class Patient extends User {
         this.dateOfBirth = dateOfBirth;
         this.prescriptionId = prescriptionId;
         this.age = age;
+    }
+
+    @Override
+    public boolean login(String username, String password) {
+        try {
+            Patient found = PatientDAO.findByCredentials(username, password);
+            if (found != null) {
+                this.userId = found.userId;
+                this.name = found.name;
+                this.email = found.email;
+                this.password = found.password;
+                this.phoneNumber = found.phoneNumber;
+                this.medicalRecords = found.medicalRecords;
+                this.dateOfBirth = found.dateOfBirth;
+                this.prescriptionId = found.prescriptionId;
+                this.age = found.age;
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
     public boolean signUp() {
