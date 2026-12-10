@@ -78,23 +78,27 @@ public class Appointment {
 
             if (AppointmentDAO.updateStatus(this.appointmentId, "CANCELLED")) {
                 this.status = "CANCELLED";
-                Doctor doctor = DoctorDAO.findById(existing.getDoctorId());
-                if (doctor != null && existing.getDateTime() != null) {
-                    List<String> slots = parseSlots(doctor.getTimeTable());
-                    String freedSlot = existing.getDateTime().toString();
-                    if (!slots.contains(freedSlot)) {
-                        slots.add(freedSlot);
-                        Collections.sort(slots);
-                        doctor.setTimeTable(String.join(",", slots));
-                        DoctorDAO.update(doctor);
-                    }
-                }
+                restoreSlotToDoctor(existing);
                 return true;
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return false;
+    }
+
+    private static void restoreSlotToDoctor(Appointment appointment) throws SQLException {
+        Doctor doctor = DoctorDAO.findById(appointment.getDoctorId());
+        if (doctor != null && appointment.getDateTime() != null) {
+            List<String> slots = parseSlots(doctor.getTimeTable());
+            String freedSlot = appointment.getDateTime().toString();
+            if (!slots.contains(freedSlot)) {
+                slots.add(freedSlot);
+                Collections.sort(slots);
+                doctor.setTimeTable(String.join(",", slots));
+                DoctorDAO.update(doctor);
+            }
+        }
     }
 
     private static List<String> parseSlots(String timeTable) {
@@ -124,10 +128,43 @@ public class Appointment {
     }
 
     public boolean accept() {
+        if (this.appointmentId == null || this.appointmentId.isEmpty()) {
+            return false;
+        }
+        try {
+            Appointment existing = AppointmentDAO.findById(this.appointmentId);
+            if (existing == null || "CANCELLED".equalsIgnoreCase(existing.getStatus())
+                    || "REJECTED".equalsIgnoreCase(existing.getStatus())) {
+                return false;
+            }
+            if (AppointmentDAO.updateStatus(this.appointmentId, "ACCEPTED")) {
+                this.status = "ACCEPTED";
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return false;
     }
 
     public boolean reject() {
+        if (this.appointmentId == null || this.appointmentId.isEmpty()) {
+            return false;
+        }
+        try {
+            Appointment existing = AppointmentDAO.findById(this.appointmentId);
+            if (existing == null || "CANCELLED".equalsIgnoreCase(existing.getStatus())
+                    || "REJECTED".equalsIgnoreCase(existing.getStatus())) {
+                return false;
+            }
+            if (AppointmentDAO.updateStatus(this.appointmentId, "REJECTED")) {
+                this.status = "REJECTED";
+                restoreSlotToDoctor(existing);
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return false;
     }
 

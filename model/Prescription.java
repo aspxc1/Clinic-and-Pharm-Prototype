@@ -1,5 +1,8 @@
 package model;
 
+import model.dao.PrescriptionDAO;
+
+import java.sql.SQLException;
 import java.time.LocalTime;
 
 public class Prescription {
@@ -24,6 +27,13 @@ public class Prescription {
 
     public void setDiagnosis(String diagnosis) {
         this.diagnosis = diagnosis;
+        if (this.prescriptionId != null && !this.prescriptionId.isEmpty()) {
+            try {
+                PrescriptionDAO.update(this);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     public boolean accept() {
