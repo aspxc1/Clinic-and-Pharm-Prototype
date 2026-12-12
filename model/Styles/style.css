@@ -1,0 +1,160 @@
+/* ==========================================================================
+   CliniPharm Manager - Auto-Applying JavaFX Type-Selector Stylesheet
+   ========================================================================== */
+
+.root {
+    -fx-background-color: #f7fafc;
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* ==========================================================================
+   Containers (AnchorPane, VBox, HBox)
+   ========================================================================== */
+
+AnchorPane {
+    -fx-background-color: #f7fafc;
+}
+
+VBox {
+    -fx-spacing: 12;
+}
+
+HBox {
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+}
+
+/* ==========================================================================
+   Buttons & ToggleButtons
+   ========================================================================== */
+
+Button {
+    -fx-background-color: #f7fafc;
+    -fx-background-radius: 6;
+    -fx-text-fill: #111827;
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 40px;
+    -fx-padding: 8 16 8 16;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+Button:hover {
+    -fx-background-color: #06524b;
+    -fx-text-fill:#ffffff
+}
+
+Button:pressed {
+    -fx-background-color: #032d29;
+}
+
+Button:disabled {
+    -fx-background-color: #e9eef2;
+    -fx-text-fill: #6b7280;
+    -fx-opacity: 1.0;
+}
+
+ToggleButton {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d3dc;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #4b5563;
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: normal;
+    -fx-padding: 10 12 10 12;
+    -fx-graphic-text-gap: 6;
+    -fx-cursor: hand;
+}
+
+ToggleButton:hover {
+    -fx-border-color: #06524b;
+    -fx-background-color: #e6f3f2;
+    -fx-text-fill: #111827;
+}
+
+ToggleButton:selected {
+    -fx-background-color: #d9eeec;
+    -fx-border-color: #5a9e97;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #06524b;
+    -fx-font-weight: bold;
+}
+
+ToggleButton:disabled {
+    -fx-background-color: #e9eef2;
+    -fx-border-color: #dce4ea;
+    -fx-text-fill: #6b7280;
+    -fx-opacity: 1.0;
+}
+
+/* ==========================================================================
+   Labels, ComboBoxes & Hyperlinks
+   ========================================================================== */
+
+Label {
+    -fx-text-fill: #111827;
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+ComboBox {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d3dc;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-pref-height: 36px;
+    -fx-padding: 2 8 2 8;
+}
+
+ComboBox:focused {
+    -fx-border-color: #06524b;
+}
+
+ComboBox .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #111827;
+    -fx-font-size: 12.5px;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d3dc;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #e6f3f2;
+    -fx-text-fill: #06524b;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #06524b;
+    -fx-text-fill: #ffffff;
+}
+
+Hyperlink {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11.5px;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+    -fx-cursor: hand;
+}
+
+Hyperlink:hover {
+    -fx-text-fill: #111827;
+    -fx-underline: true;
+}
+.Rectangle{
+    -fx-fill: white;
+}
