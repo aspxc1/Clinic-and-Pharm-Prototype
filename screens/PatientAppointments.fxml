@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
+
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PatientAppointmentsController">
+   <stylesheets>
+      <URL value="@../styles/style.css" />
+      <URL value="@../styles/patient.css" />
+   </stylesheets>
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="558.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" styleClass="Rectangle" width="208.0" />
+      <VBox layoutX="14.0" layoutY="96.0" prefHeight="545.0" prefWidth="164.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#toDashboard" prefHeight="48.0" prefWidth="169.0" text="Dashboard" />
+            <Button mnemonicParsing="false" onAction="#toBook" prefHeight="48.0" prefWidth="169.0" text="Book appointment" />
+            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #06524b; -fx-text-fill: #f7fafc;" text="My appointments" />
+         </children>
+      </VBox>
+      <Label layoutX="14.0" layoutY="24.0" styleClass="brand" text="CliniPharm" />
+      <Label layoutX="224.0" layoutY="20.0" styleClass="page-title" text="My appointments" />
+      <Label fx:id="userLabel" alignment="CENTER_RIGHT" layoutX="640.0" layoutY="26.0" prefWidth="290.0" styleClass="muted" />
+      <Hyperlink layoutX="940.0" layoutY="22.0" onAction="#logout" text="Log out" />
+      <VBox layoutX="232.0" layoutY="84.0" prefWidth="770.0" style="-fx-spacing: 14;">
+         <children>
+            <HBox style="-fx-spacing: 8;">
+               <children>
+                  <ToggleButton fx:id="upcomingToggle" mnemonicParsing="false" onAction="#onFilterChanged" prefWidth="130.0" selected="true" text="Upcoming">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="filterGroup" />
+                     </toggleGroup>
+                  </ToggleButton>
+                  <ToggleButton fx:id="pastToggle" mnemonicParsing="false" onAction="#onFilterChanged" prefWidth="130.0" text="Past visits" toggleGroup="$filterGroup" />
+                  <ToggleButton fx:id="allToggle" mnemonicParsing="false" onAction="#onFilterChanged" prefWidth="130.0" text="All" toggleGroup="$filterGroup" />
+               </children>
+            </HBox>
+            <TableView fx:id="table" prefHeight="400" prefWidth="770">
+               <columns>
+                  <TableColumn fx:id="whenCol" prefWidth="200" text="When" />
+                  <TableColumn fx:id="doctorCol" prefWidth="150" text="Doctor" />
+                  <TableColumn fx:id="specCol" prefWidth="150" text="Specialization" />
+                  <TableColumn fx:id="feeCol" prefWidth="70" text="Fee" />
+                  <TableColumn fx:id="statusCol" prefWidth="110" text="Status" />
+               </columns>
+            </TableView>
+            <HBox style="-fx-spacing: 12; -fx-alignment: center-left;">
+               <children>
+                  <Button fx:id="cancelButton" disable="true" mnemonicParsing="false" onAction="#onCancel" prefWidth="190.0" styleClass="danger-button" text="Cancel appointment" />
+                  <Label fx:id="messageLabel" maxWidth="550.0" wrapText="true" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

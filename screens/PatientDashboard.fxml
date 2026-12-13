@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
+
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PatientDashboardController">
+   <stylesheets>
+      <URL value="@../styles/style.css" />
+      <URL value="@../styles/patient.css" />
+   </stylesheets>
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="558.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" styleClass="Rectangle" width="208.0" />
+      <VBox layoutX="14.0" layoutY="96.0" prefHeight="545.0" prefWidth="164.0">
+         <children>
+            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #06524b; -fx-text-fill: #f7fafc;" text="Dashboard" />
+            <Button mnemonicParsing="false" onAction="#toBook" prefHeight="48.0" prefWidth="169.0" text="Book appointment" />
+            <Button mnemonicParsing="false" onAction="#toAppointments" prefHeight="48.0" prefWidth="169.0" text="My appointments" />
+         </children>
+      </VBox>
+      <Label layoutX="14.0" layoutY="24.0" styleClass="brand" text="CliniPharm" />
+      <Label layoutX="224.0" layoutY="20.0" styleClass="page-title" text="Dashboard" />
+      <Label fx:id="userLabel" alignment="CENTER_RIGHT" layoutX="640.0" layoutY="26.0" prefWidth="290.0" styleClass="muted" />
+      <Hyperlink layoutX="940.0" layoutY="22.0" onAction="#logout" text="Log out" />
+      <VBox layoutX="232.0" layoutY="84.0" prefWidth="770.0" style="-fx-spacing: 14;">
+         <children>
+            <Label fx:id="welcomeLabel" styleClass="section-title" />
+            <HBox style="-fx-spacing: 14;">
+               <children>
+                  <VBox prefHeight="112.0" prefWidth="247.0" style="-fx-spacing: 6;" styleClass="card">
+                     <children>
+                        <Label styleClass="card-title" text="NEXT APPOINTMENT" />
+                        <Label fx:id="nextApptLabel" styleClass="big-value" wrapText="true" />
+                        <Label fx:id="nextApptDetail" styleClass="muted" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="112.0" prefWidth="247.0" style="-fx-spacing: 6;" styleClass="card">
+                     <children>
+                        <Label styleClass="card-title" text="WAITING QUEUE" />
+                        <Label fx:id="queueLabel" styleClass="big-value" wrapText="true" />
+                        <Label fx:id="queueDetail" styleClass="muted" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="112.0" prefWidth="247.0" style="-fx-spacing: 6;" styleClass="card">
+                     <children>
+                        <Label styleClass="card-title" text="PRESCRIPTION" />
+                        <Label fx:id="rxLabel" styleClass="big-value" wrapText="true" />
+                        <Label fx:id="rxDetail" styleClass="muted" wrapText="true" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <Label styleClass="section-title" text="Upcoming appointments" />
+            <TableView fx:id="upcomingTable" prefHeight="230" prefWidth="770">
+               <columns>
+                  <TableColumn fx:id="whenCol" prefWidth="210" text="When" />
+                  <TableColumn fx:id="doctorCol" prefWidth="170" text="Doctor" />
+                  <TableColumn fx:id="specCol" prefWidth="170" text="Specialization" />
+                  <TableColumn fx:id="statusCol" prefWidth="110" text="Status" />
+               </columns>
+            </TableView>
+            <HBox style="-fx-spacing: 12; -fx-alignment: center-left;">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#toBook" prefWidth="190.0" styleClass="primary-button" text="Book an appointment" />
+                  <Button mnemonicParsing="false" onAction="#toAppointments" prefWidth="220.0" styleClass="secondary-button" text="View all appointments" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

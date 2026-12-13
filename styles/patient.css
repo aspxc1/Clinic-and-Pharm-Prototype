@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Patient portal additions. Loaded AFTER style.css, only adds new style classes
+   and styles for controls that style.css does not cover (inputs, tables, ...).
+   ========================================================================== */
+
+.brand        { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #06524b; }
+.page-title   { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.section-title{ -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.muted        { -fx-text-fill: #6b7280; -fx-font-weight: normal; }
+.field-label  { -fx-text-fill: #374151; -fx-font-size: 11.5px; }
+.card-title   { -fx-text-fill: #6b7280; -fx-font-size: 11.5px; -fx-font-weight: normal; }
+.big-value    { -fx-text-fill: #06524b; -fx-font-size: 17px; -fx-font-weight: bold; }
+.msg-ok       { -fx-text-fill: #0a7a3d; }
+.msg-error    { -fx-text-fill: #b42318; }
+
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #dce4ea;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+}
+
+/* ---- buttons (class selectors beat the plain Button type selector in style.css) ---- */
+.primary-button   { -fx-background-color: #06524b; -fx-text-fill: #ffffff; }
+.primary-button:hover { -fx-background-color: #043f39; -fx-text-fill: #ffffff; }
+.secondary-button { -fx-background-color: #ffffff; -fx-border-color: #c8d3dc; -fx-border-radius: 6; }
+.danger-button    { -fx-background-color: #fdecec; -fx-text-fill: #9b1c1c; }
+.danger-button:hover { -fx-background-color: #9b1c1c; -fx-text-fill: #ffffff; }
+
+/* ---- inputs ---- */
+.text-field, .password-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d3dc;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-pref-height: 36px;
+    -fx-padding: 0 10 0 10;
+}
+.text-field:focused, .password-field:focused { -fx-border-color: #06524b; }
+
+.date-picker { -fx-pref-height: 36px; }
+.date-picker .text-field { -fx-border-width: 0; -fx-background-color: transparent; }
+.date-picker { -fx-background-color: #ffffff; -fx-border-color: #c8d3dc; -fx-border-radius: 6; -fx-background-radius: 6; }
+
+.text-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d3dc;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.text-area .content { -fx-background-color: #ffffff; -fx-background-radius: 6; }
+.text-area:focused { -fx-border-color: #06524b; }
+
+/* ---- tables & lists ---- */
+.table-view, .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dce4ea;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.table-view .column-header-background { -fx-background-radius: 8 8 0 0; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #eef3f6;
+    -fx-size: 36;
+    -fx-border-color: transparent transparent #dce4ea transparent;
+}
+.table-view .column-header .label { -fx-text-fill: #374151; -fx-font-size: 11.5px; -fx-alignment: center-left; }
+.table-row-cell:selected { -fx-background-color: #d9eeec; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #06524b; }
+.table-cell { -fx-text-fill: #111827; -fx-alignment: center-left; -fx-padding: 0 8 0 8; }
+
+/* time-slot lists (booking + reschedule dialog); scoped so combo-box cells are untouched */
+.slot-list .list-cell { -fx-padding: 9 12 9 12; -fx-text-fill: #111827; }
+.slot-list .list-cell:hover { -fx-background-color: #e6f3f2; }
+.slot-list .list-cell:selected { -fx-background-color: #d9eeec; -fx-text-fill: #06524b; }
+
+.titled-pane > .title { -fx-background-color: #ffffff; -fx-border-color: #dce4ea; }
+.titled-pane > .title > .text { -fx-font-weight: bold; }
+.titled-pane > .content { -fx-background-color: #ffffff; -fx-border-color: #dce4ea; -fx-padding: 10 14 12 14; }
+
+.scroll-pane { -fx-background-color: transparent; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: transparent; }
+
+.login-panel { -fx-fill: #06524b; }
+.login-panel-title { -fx-text-fill: #ffffff; -fx-font-size: 28px; -fx-font-weight: bold; }
+.login-panel-sub   { -fx-text-fill: #cfe7e4; -fx-font-size: 13px; -fx-font-weight: normal; }

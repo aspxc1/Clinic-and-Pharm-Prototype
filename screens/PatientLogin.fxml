@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
+
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PatientLoginController">
+   <stylesheets>
+      <URL value="@../styles/style.css" />
+      <URL value="@../styles/patient.css" />
+   </stylesheets>
+   <children>
+      <Rectangle height="650.0" styleClass="login-panel" width="400.0" />
+      <Label layoutX="40.0" layoutY="250.0" styleClass="login-panel-title" text="CliniPharm" />
+      <Label layoutX="40.0" layoutY="296.0" styleClass="login-panel-sub" text="Patient portal" />
+      <Label layoutX="40.0" layoutY="318.0" styleClass="login-panel-sub" text="Book and manage your clinic" />
+      <Label layoutX="40.0" layoutY="340.0" styleClass="login-panel-sub" text="appointments in one place." />
+      <VBox layoutX="500.0" layoutY="170.0" prefWidth="400.0" style="-fx-spacing: 8;">
+         <children>
+            <Label styleClass="page-title" text="Log in" />
+            <Label styleClass="muted" text="Use your name or email and your password." />
+            <Label styleClass="field-label" text="Name or email" />
+            <TextField fx:id="usernameField" onAction="#onLogin" />
+            <Label styleClass="field-label" text="Password" />
+            <PasswordField fx:id="passwordField" onAction="#onLogin" />
+            <Label fx:id="errorLabel" maxWidth="400.0" wrapText="true" />
+            <Button defaultButton="true" mnemonicParsing="false" onAction="#onLogin" prefWidth="400.0" styleClass="primary-button" text="Log in" />
+            <HBox>
+               <children>
+                  <Label styleClass="muted" text="New patient?" />
+                  <Hyperlink onAction="#toSignUp" text="Create an account" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

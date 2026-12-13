@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
+
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PatientSignUpController">
+   <stylesheets>
+      <URL value="@../styles/style.css" />
+      <URL value="@../styles/patient.css" />
+   </stylesheets>
+   <children>
+      <Rectangle height="650.0" styleClass="login-panel" width="400.0" />
+      <Label layoutX="40.0" layoutY="250.0" styleClass="login-panel-title" text="CliniPharm" />
+      <Label layoutX="40.0" layoutY="296.0" styleClass="login-panel-sub" text="Create your account" />
+      <Label layoutX="40.0" layoutY="318.0" styleClass="login-panel-sub" text="It only takes a minute." />
+      <VBox layoutX="470.0" layoutY="50.0" prefWidth="500.0" style="-fx-spacing: 8;">
+         <children>
+            <Label styleClass="page-title" text="Create account" />
+            <GridPane hgap="16.0" vgap="6.0">
+               <columnConstraints>
+                  <ColumnConstraints prefWidth="242.0" />
+                  <ColumnConstraints prefWidth="242.0" />
+               </columnConstraints>
+               <children>
+                  <Label styleClass="field-label" text="Full name" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <TextField fx:id="nameField" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <Label styleClass="field-label" text="Email" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label styleClass="field-label" text="Phone (optional)" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <TextField fx:id="phoneField" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                  <Label styleClass="field-label" text="Date of birth (yyyy-MM-dd)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <DatePicker fx:id="dobPicker" prefWidth="242.0" promptText="1999-05-21" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label styleClass="field-label" text="Password (min 6 characters)" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                  <PasswordField fx:id="passwordField" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                  <Label styleClass="field-label" text="Confirm password" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <PasswordField fx:id="confirmField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Label styleClass="field-label" text="Allergies / medical history (optional)" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="6" />
+                  <TextArea fx:id="notesArea" prefHeight="90.0" wrapText="true" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="7" />
+               </children>
+            </GridPane>
+            <Label fx:id="errorLabel" maxWidth="500.0" wrapText="true" />
+            <Button defaultButton="true" mnemonicParsing="false" onAction="#onCreate" prefWidth="500.0" styleClass="primary-button" text="Create account" />
+            <HBox>
+               <children>
+                  <Label styleClass="muted" text="Already registered?" />
+                  <Hyperlink onAction="#toLogin" text="Back to log in" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

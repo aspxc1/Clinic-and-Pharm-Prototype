@@ -7,13 +7,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" stylesheets="@../Styles/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="model.controllers.GoatControllerpt2">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PharmacistController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="558.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" styleClass="Rectangle" width="208.0" />
       <VBox layoutX="14.0" layoutY="96.0" prefHeight="545.0" prefWidth="164.0">
          <children>
-            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #06524b; -fx-text-fill: #f7fafc;" text="Dashboard" />
-            <Button mnemonicParsing="false" onAction="#toDispensemed" prefHeight="48.0" prefWidth="169.0" text="Dispense medication" />
+            <Button mnemonicParsing="false" onAction="#toDashboard" prefHeight="48.0" prefWidth="169.0" text="Dashboard" />
+            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #06524b; -fx-text-fill: #f7fafc;" text="Dispense medication" />
             <Button mnemonicParsing="false" onAction="#toMedsupply" prefHeight="48.0" prefWidth="169.0" text="Medicine supply" />
          </children>
       </VBox>

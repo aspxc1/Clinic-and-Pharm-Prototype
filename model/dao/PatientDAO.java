@@ -62,7 +62,7 @@ public class PatientDAO {
     }
 
     public static Patient findByCredentials(String username, String password) throws SQLException {
-        String sql = "SELECT * FROM patients WHERE (name = ? OR email = ?) AND password = ?";
+        String sql = "SELECT * FROM patients WHERE (LOWER(name) = LOWER(?) OR LOWER(email) = LOWER(?)) AND password = ?";
         try (Connection conn = Database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
@@ -138,6 +138,43 @@ public class PatientDAO {
             ps.setString(1, userId);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    public static boolean emailTaken(String email, String exceptUserId) throws SQLException {
+        return exists("SELECT 1 FROM patients WHERE LOWER(email) = LOWER(?) AND user_id <> ?", email, exceptUserId);
+    }
+
+    public static boolean nameTaken(String name, String exceptUserId) throws SQLException {
+        return exists("SELECT 1 FROM patients WHERE LOWER(name) = LOWER(?) AND user_id <> ?", name, exceptUserId);
+    }
+
+    private static boolean exists(String sql, String value, String exceptUserId) throws SQLException {
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, value);
+            ps.setString(2, exceptUserId == null ? "" : exceptUserId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    public static String nextId() throws SQLException {
+        int max = 0;
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement("SELECT user_id FROM patients");
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                String id = rs.getString(1);
+                if (id != null && id.startsWith("PAT-")) {
+                    try {
+                        max = Math.max(max, Integer.parseInt(id.substring(4)));
+                    } catch (NumberFormatException ignored) {
+                    }
+                }
+            }
+        }
+        return String.format("PAT-%03d", max + 1);
     }
 
     public static Patient mapRow(ResultSet rs) throws SQLException {

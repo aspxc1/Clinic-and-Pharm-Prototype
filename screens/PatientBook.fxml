@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
+
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PatientBookController">
+   <stylesheets>
+      <URL value="@../styles/style.css" />
+      <URL value="@../styles/patient.css" />
+   </stylesheets>
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="558.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" styleClass="Rectangle" width="208.0" />
+      <VBox layoutX="14.0" layoutY="96.0" prefHeight="545.0" prefWidth="164.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#toDashboard" prefHeight="48.0" prefWidth="169.0" text="Dashboard" />
+            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #06524b; -fx-text-fill: #f7fafc;" text="Book appointment" />
+            <Button mnemonicParsing="false" onAction="#toAppointments" prefHeight="48.0" prefWidth="169.0" text="My appointments" />
+         </children>
+      </VBox>
+      <Label layoutX="14.0" layoutY="24.0" styleClass="brand" text="CliniPharm" />
+      <Label layoutX="224.0" layoutY="20.0" styleClass="page-title" text="Book an appointment" />
+      <Label fx:id="userLabel" alignment="CENTER_RIGHT" layoutX="640.0" layoutY="26.0" prefWidth="290.0" styleClass="muted" />
+      <Hyperlink layoutX="940.0" layoutY="22.0" onAction="#logout" text="Log out" />
+      <HBox layoutX="232.0" layoutY="84.0" prefWidth="770.0" style="-fx-spacing: 24;">
+         <children>
+            <VBox prefWidth="330.0" style="-fx-spacing: 8;">
+               <children>
+                  <Label styleClass="field-label" text="1. Specialization" />
+                  <ComboBox fx:id="specializationBox" prefWidth="330.0" />
+                  <Label styleClass="field-label" text="2. Doctor" />
+                  <ComboBox fx:id="doctorBox" prefWidth="330.0" promptText="Choose a doctor" />
+                  <VBox prefWidth="330.0" style="-fx-spacing: 6;" styleClass="card">
+                     <children>
+                        <Label styleClass="card-title" text="YOUR BOOKING" />
+                        <Label fx:id="summaryLabel" maxWidth="300.0" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="confirmButton" disable="true" mnemonicParsing="false" onAction="#onConfirm" prefWidth="330.0" styleClass="primary-button" text="Confirm booking" />
+                  <Label fx:id="messageLabel" maxWidth="330.0" wrapText="true" />
+               </children>
+            </VBox>
+            <VBox prefWidth="416.0" style="-fx-spacing: 8;">
+               <children>
+                  <Label styleClass="field-label" text="3. Available time slots" />
+                  <ListView fx:id="slotList" styleClass="slot-list" prefHeight="470.0" prefWidth="416.0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

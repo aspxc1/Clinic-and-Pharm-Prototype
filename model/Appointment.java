@@ -5,12 +5,19 @@ import model.dao.DoctorDAO;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 public class Appointment {
+
+    public static final double DEFAULT_FEE = 50.0;
+    public static final DateTimeFormatter DISPLAY_FORMAT =
+            DateTimeFormatter.ofPattern("EEE, MMM d yyyy 'at' HH:mm", Locale.ENGLISH);
 
     private String appointmentId;
     private String patientId;
@@ -18,6 +25,7 @@ public class Appointment {
     private LocalDateTime dateTime;
     private String status;
     private double fee;
+    private String lastError;
 
     public Appointment() {
     }
@@ -33,18 +41,22 @@ public class Appointment {
     }
 
     public boolean book() {
+        this.lastError = null;
         if (this.patientId == null || this.doctorId == null || this.dateTime == null) {
+            this.lastError = "Missing patient, doctor, or time slot.";
             return false;
         }
         try {
             Doctor doctor = DoctorDAO.findById(this.doctorId);
             if (doctor == null) {
+                this.lastError = "Selected doctor was not found.";
                 return false;
             }
 
             List<String> slots = parseSlots(doctor.getTimeTable());
             String requestedSlot = this.dateTime.toString();
             if (!slots.remove(requestedSlot)) {
+                this.lastError = "That time slot is no longer available.";
                 return false;
             }
 
@@ -62,17 +74,21 @@ public class Appointment {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+            this.lastError = "Database error while booking appointment.";
         }
         return false;
     }
 
     public boolean cancel() {
+        this.lastError = null;
         if (this.appointmentId == null || this.appointmentId.isEmpty()) {
+            this.lastError = "Missing appointment ID.";
             return false;
         }
         try {
             Appointment existing = AppointmentDAO.findById(this.appointmentId);
             if (existing == null || "CANCELLED".equalsIgnoreCase(existing.getStatus())) {
+                this.lastError = "Appointment is already cancelled or not found.";
                 return false;
             }
 
@@ -83,6 +99,7 @@ public class Appointment {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+            this.lastError = "Database error while cancelling appointment.";
         }
         return false;
     }
@@ -115,16 +132,47 @@ public class Appointment {
         return slots;
     }
 
+    public static List<LocalDateTime> getAvailableSlots(Doctor doctor) {
+        List<LocalDateTime> result = new ArrayList<>();
+        if (doctor == null) {
+            return result;
+        }
+        LocalDateTime now = LocalDateTime.now();
+        for (String raw : parseSlots(doctor.getTimeTable())) {
+            try {
+                LocalDateTime dt = LocalDateTime.parse(raw);
+                if (dt.isAfter(now)) {
+                    result.add(dt);
+                }
+            } catch (DateTimeParseException ignored) {
+            }
+        }
+        Collections.sort(result);
+        return result;
+    }
+
+    public static String formatTime(LocalDateTime time) {
+        return time == null ? "" : DISPLAY_FORMAT.format(time);
+    }
+
+    public static boolean isActiveStatus(String status) {
+        return "PENDING".equalsIgnoreCase(status) || "ACCEPTED".equalsIgnoreCase(status);
+    }
+
+    public String getLastError() {
+        return lastError;
+    }
+
     public boolean reschedule(LocalDateTime newTime) {
         return false;
     }
 
     public LocalDateTime getAppointmentTime() {
-        return null;
+        return dateTime;
     }
 
     public String getInfo() {
-        return null;
+        return appointmentId + " | " + formatTime(dateTime) + " | " + status;
     }
 
     public boolean accept() {

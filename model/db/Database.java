@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 
 public class Database {
 
@@ -136,13 +137,21 @@ public class Database {
             return;
         }
 
+        LocalDate d1 = LocalDate.now().plusDays(1);
+        LocalDate d2 = LocalDate.now().plusDays(2);
+        LocalDate d3 = LocalDate.now().plusDays(3);
+        String ahmedSlots = String.join(",", d1 + "T09:00", d1 + "T11:00", d1 + "T14:00",
+                d2 + "T09:00", d2 + "T10:00", d3 + "T13:00");
+        String monaSlots = String.join(",", d1 + "T10:00", d1 + "T13:00", d1 + "T15:00",
+                d2 + "T11:00", d3 + "T09:30", d3 + "T12:00");
+
         String[] seedStatements = {
             // Receptionists
             "INSERT OR IGNORE INTO receptionists (user_id, name, email, password, phone_number, desk_no) VALUES ('REC-001', 'sara', 'sara@clinic.com', 'pass123', '555-0101', 1);",
 
             // Doctors
-            "INSERT OR IGNORE INTO doctors (user_id, name, email, password, phone_number, specialization, timetable) VALUES ('DOC-001', 'dr.ahmed', 'ahmed@clinic.com', 'pass123', '555-0201', 'General Medicine', '2026-12-02T09:00,2026-12-02T11:00,2026-12-02T14:00');",
-            "INSERT OR IGNORE INTO doctors (user_id, name, email, password, phone_number, specialization, timetable) VALUES ('DOC-002', 'dr.mona', 'mona@clinic.com', 'pass123', '555-0202', 'Pediatrics', '2026-12-02T10:00,2026-12-02T13:00,2026-12-02T15:00');",
+            "INSERT OR IGNORE INTO doctors (user_id, name, email, password, phone_number, specialization, timetable) VALUES ('DOC-001', 'dr.ahmed', 'ahmed@clinic.com', 'pass123', '555-0201', 'General Medicine', '" + ahmedSlots + "');",
+            "INSERT OR IGNORE INTO doctors (user_id, name, email, password, phone_number, specialization, timetable) VALUES ('DOC-002', 'dr.mona', 'mona@clinic.com', 'pass123', '555-0202', 'Pediatrics', '" + monaSlots + "');",
 
             // Pharmacists
             "INSERT OR IGNORE INTO pharmacists (user_id, name, email, password, phone_number, licence_no) VALUES ('PHM-001', 'omar', 'omar@pharmacy.com', 'pass123', '555-0301', 'LIC-90421');",
