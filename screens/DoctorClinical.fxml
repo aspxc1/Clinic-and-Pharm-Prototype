@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
+
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.DoctorClinicalController">
+   <stylesheets>
+      <URL value="@../styles/style.css" />
+      <URL value="@../styles/patient.css" />
+   </stylesheets>
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="558.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" styleClass="Rectangle" width="208.0" />
+      <VBox layoutX="14.0" layoutY="96.0" prefHeight="545.0" prefWidth="164.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#toAppointments" prefHeight="48.0" prefWidth="169.0" text="Appointments" />
+            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #06524b; -fx-text-fill: #f7fafc;" text="Diagnosis &amp; Rx" />
+         </children>
+      </VBox>
+      <Label layoutX="14.0" layoutY="24.0" styleClass="brand" text="CliniPharm" />
+      <Label layoutX="224.0" layoutY="20.0" styleClass="page-title" text="Diagnosis &amp; Prescriptions" />
+      <Label fx:id="userLabel" alignment="CENTER_RIGHT" layoutX="560.0" layoutY="26.0" prefWidth="370.0" styleClass="muted" />
+      <Hyperlink layoutX="940.0" layoutY="22.0" onAction="#logout" text="Log out" />
+      <VBox layoutX="232.0" layoutY="72.0" prefWidth="770.0" style="-fx-spacing: 12;">
+         <children>
+            <VBox style="-fx-spacing: 8;" styleClass="card">
+               <children>
+                  <HBox style="-fx-spacing: 10; -fx-alignment: center-left;">
+                     <children>
+                        <Label styleClass="field-label" text="Patient:" />
+                        <TextField fx:id="searchField" onAction="#onSearch" prefWidth="360.0" promptText="Enter patient ID (PAT-001) or name (ali)" />
+                        <Button mnemonicParsing="false" onAction="#onSearch" prefWidth="130.0" styleClass="primary-button" text="Search" />
+                     </children>
+                  </HBox>
+                  <Label fx:id="patientSummaryLabel" styleClass="muted" wrapText="true" />
+                  <Label styleClass="field-label" text="Medical history" />
+                  <TextArea fx:id="recordsArea" editable="false" prefHeight="72.0" wrapText="true" />
+               </children>
+            </VBox>
+            <HBox style="-fx-spacing: 14;">
+               <children>
+                  <VBox prefWidth="340.0" style="-fx-spacing: 8;" styleClass="card">
+                     <children>
+                        <Label styleClass="section-title" text="Add Diagnosis" />
+                        <Label styleClass="field-label" text="Latest diagnosis notes" />
+                        <TextArea fx:id="diagnosisField" prefHeight="165.0" promptText="e.g. Mild viral pharyngitis, rest and fluids" wrapText="true" />
+                        <Button fx:id="addDiagnosisButton" disable="true" mnemonicParsing="false" onAction="#onAddDiagnosis" prefWidth="310.0" styleClass="primary-button" text="Add to medical history" />
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="416.0" style="-fx-spacing: 8;" styleClass="card">
+                     <children>
+                        <Label styleClass="section-title" text="Create Prescription" />
+                        <Label styleClass="field-label" text="Diagnosis summary" />
+                        <TextField fx:id="rxDiagnosisField" promptText="e.g. Acute bronchitis" />
+                        <Label styleClass="field-label" text="Select medicines (Ctrl+Click for multiple)" />
+                        <ListView fx:id="medicineList" prefHeight="110.0" styleClass="slot-list" />
+                        <Button fx:id="createRxButton" disable="true" mnemonicParsing="false" onAction="#onCreatePrescription" prefWidth="386.0" styleClass="primary-button" text="Create prescription" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <Label fx:id="messageLabel" maxWidth="770.0" wrapText="true" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

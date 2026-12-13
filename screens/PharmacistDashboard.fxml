@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Hyperlink?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PharmacistController">
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PharmacistController">
+   <stylesheets>
+      <URL value="@../styles/style.css" />
+      <URL value="@../styles/patient.css" />
+   </stylesheets>
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="558.0" layoutY="92.0" stroke="BLACK" strokeType="INSIDE" styleClass="Rectangle" width="208.0" />
       <VBox layoutX="14.0" layoutY="96.0" prefHeight="545.0" prefWidth="164.0">
@@ -17,7 +19,51 @@
             <Button mnemonicParsing="false" onAction="#toMedsupply" prefHeight="48.0" prefWidth="169.0" text="Medicine supply" />
          </children>
       </VBox>
-      <ImageView fitHeight="66.0" fitWidth="64.0" layoutX="6.0" layoutY="5.0" pickOnBounds="true" preserveRatio="true" />
-      <Hyperlink layoutX="224.0" layoutY="22.0" onAction="#toDashboard" text="Dashboard" />
+      <Label layoutX="14.0" layoutY="24.0" styleClass="brand" text="CliniPharm" />
+      <Label layoutX="224.0" layoutY="20.0" styleClass="page-title" text="Pharmacy Dashboard" />
+      <Label fx:id="userLabel" alignment="CENTER_RIGHT" layoutX="560.0" layoutY="26.0" prefWidth="370.0" styleClass="muted" />
+      <Hyperlink layoutX="940.0" layoutY="22.0" onAction="#logout" text="Log out" />
+      <VBox layoutX="232.0" layoutY="80.0" prefWidth="770.0" style="-fx-spacing: 14;">
+         <children>
+            <HBox style="-fx-spacing: 14;">
+               <children>
+                  <VBox prefHeight="96.0" prefWidth="247.0" style="-fx-spacing: 6;" styleClass="card">
+                     <children>
+                        <Label styleClass="card-title" text="PENDING PRESCRIPTIONS" />
+                        <Label fx:id="pendingRxLabel" styleClass="big-value" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="96.0" prefWidth="247.0" style="-fx-spacing: 6;" styleClass="card">
+                     <children>
+                        <Label styleClass="card-title" text="EXPIRY WARNINGS (30D)" />
+                        <Label fx:id="expiryCountLabel" styleClass="big-value" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="96.0" prefWidth="247.0" style="-fx-spacing: 6;" styleClass="card">
+                     <children>
+                        <Label styleClass="card-title" text="INVENTORY ITEMS" />
+                        <Label fx:id="inventoryCountLabel" styleClass="big-value" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <Label styleClass="section-title" text="Recent transactions" />
+            <TableView fx:id="transactionTable" prefHeight="290.0" prefWidth="770.0">
+               <columns>
+                  <TableColumn fx:id="txnIdCol" prefWidth="140" text="Transaction ID" />
+                  <TableColumn fx:id="dateCol" prefWidth="130" text="Date" />
+                  <TableColumn fx:id="patientCol" prefWidth="200" text="Patient" />
+                  <TableColumn fx:id="rxCol" prefWidth="140" text="Prescription" />
+                  <TableColumn fx:id="totalCol" prefWidth="110" text="Total" />
+               </columns>
+            </TableView>
+            <HBox style="-fx-spacing: 12;">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#toDispensemed" prefWidth="200.0" styleClass="primary-button" text="Dispense medication" />
+                  <Button mnemonicParsing="false" onAction="#toMedsupply" prefWidth="200.0" styleClass="secondary-button" text="Check medicine supply" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
    </children>
 </AnchorPane>
