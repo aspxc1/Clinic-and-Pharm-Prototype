@@ -44,7 +44,7 @@ public class PharmacistDAO {
     }
 
     public static Pharmacist findByCredentials(String username, String password) throws SQLException {
-        String sql = "SELECT * FROM pharmacists WHERE (name = ? OR email = ?) AND password = ?";
+        String sql = "SELECT * FROM pharmacists WHERE (LOWER(name) = LOWER(?) OR LOWER(email) = LOWER(?)) AND password = ?";
         try (Connection conn = Database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);

@@ -26,7 +26,7 @@ public class Main extends Application {
             new Alert(Alert.AlertType.ERROR, "Could not open the clinic database:\n" + e.getMessage()).showAndWait();
             return;
         }
-        Parent root = FXMLLoader.load(getClass().getResource("/screens/PatientLogin.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/screens/Login.fxml"));
         stage.setTitle("CliniPharm Manager");
         stage.setScene(new Scene(root, 1024, 650));
         stage.setResizable(false);

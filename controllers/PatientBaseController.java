@@ -38,7 +38,7 @@ public abstract class PatientBaseController {
 
     protected boolean requireLogin() {
         if (patient() == null) {
-            Platform.runLater(() -> navigate("PatientLogin.fxml", root));
+            Platform.runLater(() -> navigate("Login.fxml", root));
             return false;
         }
         patient().refresh();
@@ -68,13 +68,13 @@ public abstract class PatientBaseController {
     @FXML public void toDashboard(ActionEvent e)    { go("PatientDashboard.fxml", e); }
     @FXML public void toBook(ActionEvent e)         { go("PatientBook.fxml", e); }
     @FXML public void toAppointments(ActionEvent e) { go("PatientAppointments.fxml", e); }
-    @FXML public void toLogin(ActionEvent e)        { go("PatientLogin.fxml", e); }
+    @FXML public void toLogin(ActionEvent e)        { go("Login.fxml", e); }
     @FXML public void toSignUp(ActionEvent e)       { go("PatientSignUp.fxml", e); }
 
     @FXML
     public void logout(ActionEvent e) {
         Session.logout();
-        go("PatientLogin.fxml", e);
+        go("Login.fxml", e);
     }
 
     protected void showError(String header, String message) {
