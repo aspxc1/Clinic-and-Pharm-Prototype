@@ -122,9 +122,8 @@ public class ReceptionistController {
 
     private void updateActionButtons() {
         boolean hasItems = !queueTable.getItems().isEmpty();
-        boolean hasSelection = queueTable.getSelectionModel().getSelectedItem() != null;
         dequeueButton.setDisable(!hasItems);
-        moveButton.setDisable(!hasSelection || queueTable.getItems().size() < 2);
+        moveButton.setDisable(queueTable.getItems().size() < 2);
     }
 
     @FXML

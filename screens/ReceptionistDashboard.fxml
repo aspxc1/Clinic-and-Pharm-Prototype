@@ -47,7 +47,7 @@
                   <Button mnemonicParsing="false" onAction="#onRefresh" prefWidth="110.0" styleClass="secondary-button" text="Refresh" />
                </children>
             </HBox>
-            <TableView fx:id="queueTable" prefHeight="290.0" prefWidth="770.0">
+            <TableView fx:id="queueTable" prefHeight="250.0" prefWidth="770.0">
                <columns>
                   <TableColumn fx:id="indexCol" prefWidth="70" text="Index" />
                   <TableColumn fx:id="idCol" prefWidth="130" text="Patient ID" />
