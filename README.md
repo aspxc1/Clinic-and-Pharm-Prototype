@@ -317,7 +317,15 @@ Clinic-and-Pharm-Prototype/
 |---|---|---|
 | Java JDK | 21 | [Download](https://adoptium.net/) |
 | Apache Maven | 3.6+ | [Download](https://maven.apache.org/download.cgi) |
-| JavaFX + SQLite JDBC | 21.0.5 / 3.46.1.3 | Managed automatically by Maven |
+
+### Required Packages
+
+Managed automatically by Maven via [`pom.xml`](pom.xml) (or add manually if not using Maven):
+
+- `org.openjfx:javafx-controls:21.0.5` — JavaFX UI controls
+- `org.openjfx:javafx-fxml:21.0.5` — FXML screen loader
+- `org.xerial:sqlite-jdbc:3.46.1.3` — SQLite JDBC driver
+- `org.openjfx:javafx-maven-plugin:0.0.8` — Maven plugin for `mvn javafx:run`
 
 ```bash
 java -version     # Expected: 21.x
@@ -337,7 +345,7 @@ cd Clinic-and-Pharm-Prototype
 mvn javafx:run
 ```
 
-Or open the folder in **IntelliJ IDEA** as a Maven project and run `controllers.Main`.
+Or open the folder in **IntelliJ IDEA** as a Maven project and run `controllers.Launcher`.
 
 > **Note:** On first launch the app creates `clinic_pharmacy.db` in the project folder and fills it with the demo data below. The file is ignored by Git. Delete it to reset the data.
 
